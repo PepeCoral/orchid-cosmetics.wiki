@@ -13,6 +13,6 @@ A continuación encontrará dos manuales que cubren el ciclo completo de impleme
 
 ### Información del Proyecto
 
-Repositorio: [github.com/PepeCoral/orchid-cosmetics](https://github.com/PepeCoral/orchid-cosmetics)
+Repositorio: [github.com/PepeCoral/orchid-cosmetics](https://github.com/PepeCoral/orchid-cosmetics)  
 Framework: Django 5.2.8
 Lenguaje: Python 3.12+
