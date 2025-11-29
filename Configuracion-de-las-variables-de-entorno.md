@@ -1,0 +1,55 @@
+
+***
+# Introducción
+
+En esta sección se detalla como obtener y configurar las herramientas utilizadas para lanzar la aplicación de Orchid Cosmetics, en concreto las que se listan a continuación:
+
+* Brevo
+* Stripe
+* Cloudinary
+* PostgreSQL
+
+## Brevo
+
+Brevo es la herramienta que se ha utilizado para el envio de correo electrónico a los clientes tras la compra. En el caso de la aplicación solo requeriremos de obtener su API key.
+
+**Paso 1**. Registrarnos en Brevo.Sitio oficial: [brevo.com](https://www.brevo.com/)  
+Se solicitarán datos personales, rellenelo con los que vea conveniente.
+
+**Paso 2**. Obtener la API key.  
+Nos dirigimos a la página para obtener la API key a través de este [enlace](https://app.brevo.com/settings/keys/api) y pulsamos en _Generar una nueva clave API_. De nombre podemos ponerle el que queramos, por ejemplo orchid_brevo_key y paso seguido damos a generar.
+
+**Paso 3**. Copiar la API key.  
+Copie la key de la ventana que le ha aparecido y añadala donde corresponda.
+
+## Stripe
+
+Stripe es la pasarela de pago que se ha utilizado para la aplicación. A continuación, se detallan los pasos a seguir para configurarlo:
+
+**Paso 1**. Registrarse en Stripe. Sitio oficial: [stripe.com](https://stripe.com/es)  
+
+**Paso 2**. Ir al entorno de pruebas.  
+Una vez registrado le aparecera una ventana con datos de la empresa, omita hasta que le aparezca un boton de ir al entorno de pruebas y pulselo.
+
+**Paso 3**. Obtener las claves secretas.  
+En la ventana de inicio, si se fija en la parte derecha aparecen dos claves de API, copielas y añadalas donde corresponda.  
+Clave secreta <=> STRIPE_SECRET_KEY  
+Clave publicable <=> STRIPE_PUBLIC_KEY  
+Estas claves tambien pueden obtenerse si pulsamos en la esquina inferior izquierda donde pone __Desarrolladores__ y vamos a Claves de API.  
+
+**Paso 4**. Ir a la página para configurar el webhook de stripe.  
+Pulsando en __Desarrolladores__ y seguidamente en Webhooks llegamos a la ventana para poder configurarlo.
+
+**Paso 5**. Añadir un destino que responda a los mensajes que nos interese.  
+Pulse en Añadir un destino y en la parte de Eventos selecciones todos los siguientes:  
+* Charge: captured, expired, failed, pending, succeeded, updated.
+* Checkout: Todos los eventos
+* Payment Intent: canceled, created, payment_failed, processing, succeeded.  
+A continuación, pulse continuar y __Punto de conexión webhook__. En nombre de destino ponga cualquiera y en **Url de punto de conexión** ponga la url desde la que un usuario pueda acceder a la aplicación + /stripe/webhook/. Ejemplo: https://miweb.example/stripe/webhook/.  
+> IMPORTANTE la "/" al final.  
+Una vez rellenado, cree el destino.  
+
+**Paso 6**. Secreto del webhook.  
+En la ventana que se encuentra tras crear el destino, verá que a la derecha aparece __Secreto del destino__, copielo, verá que empieza por whsec_.  
+Este secreto se corresponde con la variable de entorno STRIPE_WEBHOOK_SECRET.
+ 
