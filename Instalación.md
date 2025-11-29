@@ -1,7 +1,26 @@
-## **Introducción**
+# Manual de instalación
+Este documento está dirigido a desarrolladores y personal técnico que necesiten configurar el entorno de desarrollo de Orchid Cosmetics en sus equipos locales. Le proporcionaremos la instalación nativa con Python, ideal para desarrollo activo y depuración.
 
-El presente manual de instalación ha sido elaborado con el objetivo de proporcionar una guía clara, ordenada y segura para la correcta implementación del sistema, equipo o software descrito. Aquí encontrarás instrucciones detalladas paso a paso, requisitos previos, recomendaciones técnicas y buenas prácticas que facilitarán el proceso de instalación, reduciendo riesgos y asegurando un funcionamiento óptimo desde el primer uso.
 
-Este documento está dirigido a técnicos, instaladores y usuarios con conocimientos básicos en el área, y busca servir como referencia confiable durante todo el proceso. Se recomienda leer completamente el manual antes de iniciar cualquier procedimiento, así como seguir cuidadosamente cada indicación para garantizar una instalación exitosa.
+## Requisitos Previos
+
+Antes de comenzar con la instalación, asegúrese de contar con:
+
+- **Python 3.12 o superior** instalado en su sistema. Sitio oficial: [python.org](https://www.python.org/)
+- **Git** para clonar el repositorio. Sitio oficial: [git-scm.com](https://git-scm.com/)
+
+> Se recomienda usar Ubuntu 24 LTS.
+
+## Estructura del Manual
+
+Este manual está organizado en las siguientes secciones:
+
+1. **Preparación del entorno**: Instalación de dependencias de python y herramientas necesarias
+2. **Clonación del repositorio**: Descarga del código fuente desde GitHub
+3. **Configuración de la base de datos**: Inicialización de SQLite
+4. **Verificación de la instalación**: Comprobación de que todo funciona correctamente
+---
+
+**Nota importante**: Este manual asume que está instalando la aplicación para desarrollo. Para configuraciones de producción, consulte el Manual de Puesta en Producción.
 
 
