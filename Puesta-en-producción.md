@@ -2,11 +2,11 @@
 
 Este manual proporciona las directrices y procedimientos necesarios para realizar un despliegue de la aplicación.
 
-### Acerca de este Manual
+## Acerca de este Manual
 
-Este documento está dirigido a los responsables de llevar la aplicación Orchid Cosmetics desde el entorno de desarrollo hasta un servidor de producción accesible para usuarios finales.
+Este documento está dirigido a los responsables de llevar la aplicación Orchid Cosmetics desde el entorno de desarrollo hasta un servidor de producción accesible para usuarios finales. Se asume que ya se ha clonado el repositorio.
 
-### Opciones de Despliegue
+## Opciones de Despliegue
 
 Este manual cubre las siguientes opciones de despliegue:
 
@@ -15,19 +15,57 @@ Este manual cubre las siguientes opciones de despliegue:
 
 
 **Software necesario:**
-- Sistema operativo: Ubuntu 22.04 LTS o superior
-- Python 3.12+
-- PostgreSQL 
-- Docker 24+ y Docker Compose (si se usa contenedorización)
+- Sistema operativo: [Ubuntu 24 LTS](https://ubuntu.com/download)
+- [Docker](https://www.docker.com/)
 
-### Estructura del Manual
+## Estructura del Manual
 
 1. **Preparación del servidor**: Configuración inicial del sistema operativo
-2. **Configuración de la base de datos**: Instalación y setup de PostgreSQL/MySQL
-3. **Despliegue de la aplicación**: Configuración de Django para producción
+2. **Configuración de la base de datos**: Instalación y setup de PostgreSQL
+3. **Despliegue de la aplicación**: Despliegue usando Docker
+
+### Preparación del servidor
+
+Para poner en producción la aplicación es necesario configurar varias variables de entorno. Para ello se suministra un archivo .env.render en el que se especifican las variables a rellenar. No se recomienda editar directamente ya que este archivo **NO** es ignorado por git.
+
+```bash
+ENVIRONMENT=production
+
+CLOUDINARY_API_KEY=
+CLOUDINARY_API_SECRET=
+CLOUDINARY_CLOUD_NAME=
+
+DATABASE_URL=
+
+BREVO_API_KEY=
+
+SENDER_EMAIL=
+SENDER_NAME="Orchid Cosmetics"
+
+STRIPE_PUBLIC_KEY=
+STRIPE_SECRET_KEY=
+STRIPE_WEBHOOK_SECRET=
+```
+
+Para ello crearemos un archivo .env en el que configuraremos todos las variables dentro de la carpeta src.
+
+La explicación de como obtener las distintas claves de APIs y servicios están disponibles en: TODO
+
+### Configuración de la base de datos
+
+Recomendamos usar un DBaaS, como por ejemplo [Neon](https://neon.com/).
+En caso de no querer usar un DBaaS es necesario iniciar un contendor de Po
+
+### Despliegue de la Aplicación
+
+Para desplegar la aplicación usaremos Docker
+
+```bash
+docker build -t orchid .
+docker run --env-file .env -p 8000:8000 orchid
+```
+
+Ahora podremos acceder a [http://localhost:8000](http://localhost:8000)
 
 
-### Soporte y Recursos Adicionales
 
-- Documentación oficial de Django: https://docs.djangoproject.com/
-- Repositorio del proyecto: https://github.com/PepeCoral/orchid-cosmetics
