@@ -17,7 +17,7 @@ Este manual está organizado en las siguientes secciones:
 
 1. **Preparación del entorno**: Instalación de dependencias de python y herramientas necesarias
 2. **Clonación del repositorio**: Descarga del código fuente desde GitHub
-3. **Configuración de la base de datos**: Inicialización de SQLite
+3. **Configuración de la base de datos**: Migraciones.
 4. **Verificación de la instalación**: Comprobación de que todo funciona correctamente
 ---
 
