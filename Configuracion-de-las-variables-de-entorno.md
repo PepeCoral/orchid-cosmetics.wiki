@@ -8,7 +8,7 @@ En esta sección se detalla como obtener y configurar las herramientas utilizada
 * Stripe
 * Ngrok
 * Cloudinary
-* PostgreSQL
+* PostgreSQL(Opcional, puede usarse en local)
 
 ## Brevo
 
@@ -75,4 +75,19 @@ Mientras la aplicación está en ejecución, ejecutar en otra terminal lo siguie
 ```bash
 ngrok http 8000
 ```
-Se le abrirá una terminal, para esta guía lo único que nos importa es la url a la derecha de Forwarding (la que NO es localhost). Con ella, si tenemos la aplicación ejecutando, se podrá acceder a la web de orchid cosmetics a través de Internet.
+Se le abrirá una terminal, para esta guía lo único que nos importa es la url a la derecha de Forwarding (la que NO es localhost). Con ella, si tenemos la aplicación ejecutando, se podrá acceder a la web de orchid cosmetics a través de Internet.  
+
+## Cloudinary
+
+Sistema que se ha utilizado para almacenar las imagenes. A continuación, los pasos para obtener los datos necesarios para la aplicación:  
+
+**Paso 1**. Registrarse en clodinary. Sitio oficial: [cloudinary.com](https://cloudinary.com/)  
+**Paso 2**. Entre en las settings y acceda las API keys. [Settings](https://console.cloudinary.com/app/settings)  
+**Paso 3**. Cree una API key.  
+<img width="1490" height="398" alt="Cloudinary_key" src="https://github.com/user-attachments/assets/b7213085-3df1-4cd1-8f88-a7dc4a0ddf45" />  
+Cree una API key desde el botón para generar y copie los datos señalados. Se corresponden con las siguientes variables de entorno:
+* CLOUDINARY_CLOUD_NAME
+* CLOUDINARY_API_KEY
+* CLOUDINARY_API_SECRET
+
+ 
