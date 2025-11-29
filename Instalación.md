@@ -18,7 +18,8 @@ Este manual está organizado en las siguientes secciones:
 1. **Clonación del repositorio**: Descarga del código fuente desde GitHub
 2. **Preparación del entorno**: Instalación de dependencias de python y herramientas necesarias
 3. **Configuración de la base de datos**: Migraciones y populación.
-4. **Verificación de la instalación**: Comprobación de que todo funciona correctamente
+4. **Configuración local del entorno**: Rellenar las variables de entorno.
+5. **Verificación del entorno**: Comprobación de que todo funciona correctamente
 ---
 
 ### Clonación del proyecto
@@ -54,6 +55,24 @@ Para poder poner en marcha la aplicación primero tenemos que migrar la base de 
 python manage.py migrate
 ```
 
+### Configuración del entorno local
+
+Para poder utilizar la aplicación debes configurar previamente las siguientes variables de entorno:
+
+```bash
+ENVIRONMENT=development
+
+BREVO_API_KEY=
+
+SENDER_EMAIL=
+SENDER_NAME="Orchid Cosmetics"
+
+STRIPE_PUBLIC_KEY=
+STRIPE_SECRET_KEY=
+STRIPE_WEBHOOK_SECRET=
+```
+Para saber como obtenerlas revisa la [guía de configuración del entorno](https://github.com/PepeCoral/orchid-cosmetics/wiki/Configuracion-de-las-variables-de-entorno).
+
 ### Verificación del entorno
 
 Para comprobar que todo el entorno está funcionando podemos ejecutar la aplicación usando
@@ -61,6 +80,9 @@ Para comprobar que todo el entorno está funcionando podemos ejecutar la aplicac
 ```bash
 python manage.py runserver
 ```
+
+Si queremos probar la funcionalidad de stripe debemos utilizar ngrok como se explica en la [guía](https://github.com/PepeCoral/orchid-cosmetics/wiki/Configuracion-de-las-variables-de-entorno) y configurar el destino de stripe con la url que te genera.
+
 
 Además, si quisieramos lanzar los tests usariamos
 
