@@ -8,7 +8,7 @@ En esta sección se detalla como obtener y configurar las herramientas utilizada
 * Stripe
 * Ngrok
 * Cloudinary
-* PostgreSQL(Opcional, puede usarse en local)
+* Neon (Opcional)
 
 ## Brevo
 
@@ -90,4 +90,16 @@ Cree una API key desde el botón para generar y copie los datos señalados. Se c
 * CLOUDINARY_API_KEY
 * CLOUDINARY_API_SECRET
 
- 
+## Neon
+
+Base de datos Postgres en la nube.
+
+**Paso 1**. Registrese en Neon. Sitio oficial: [neon.com](https://neon.com/)  
+**Paso 2**. Cree un nuevo proyecto.  
+<img width="1047" height="347" alt="New_project" src="https://github.com/user-attachments/assets/93ced5af-387f-4823-868e-3311d3e49ff2" />  
+ **Paso 3**. Obtener el entorno de la base de datos.  
+Pulse en connect:  
+<img width="297" height="279" alt="image" src="https://github.com/user-attachments/assets/8b21784c-e2c1-4ac0-9a56-6f69c2bb2c55" />  
+Por último, añada la variable de entorno que le genere donde corresponda.
+<img width="759" height="587" alt="image" src="https://github.com/user-attachments/assets/b0d8f759-26c9-44d4-8a5b-76be54369393" />  
+DATABASE_URL=......
