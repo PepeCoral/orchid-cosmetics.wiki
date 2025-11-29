@@ -54,7 +54,27 @@ La explicación de como obtener las distintas claves de APIs y servicios están 
 ### Configuración de la base de datos
 
 Recomendamos usar un DBaaS, como por ejemplo [Neon](https://neon.com/).
-En caso de no querer usar un DBaaS es necesario iniciar un contendor de Po
+
+En caso de no querer usar un DBaaS es necesario iniciar un contendor de Docker en el que ejecutemos PostgreSQL
+
+```bash
+docker run -d \
+  --name orchid-postgres \
+  -e POSTGRES_USER=orchid_user \
+  -e POSTGRES_PASSWORD=orchid_pass \
+  -e POSTGRES_DB=orchid_db \
+  -p 5432:5432 \
+  -v orchid_pgdata:/var/lib/postgresql/data \
+  postgres:15
+
+```
+
+Puedes configurar en el entorno la base de datos de está manera
+
+
+```bash
+DATABASE_URL=postgresql://orchid_user:orchid_pass@localhost:5432/orchid_db
+```
 
 ### Despliegue de la Aplicación
 
@@ -65,7 +85,7 @@ docker build -t orchid .
 docker run --env-file .env -p 8000:8000 orchid
 ```
 
-Ahora podremos acceder a [http://localhost:8000](http://localhost:8000)
+Ahora podremos acceder a [http://localhost:8000](http://localhost:8000) para poder usar nuestra aplicación
 
 
 
