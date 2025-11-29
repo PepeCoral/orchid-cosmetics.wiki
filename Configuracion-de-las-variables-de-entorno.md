@@ -6,6 +6,7 @@ En esta sección se detalla como obtener y configurar las herramientas utilizada
 
 * Brevo
 * Stripe
+* Ngrok
 * Cloudinary
 * PostgreSQL
 
@@ -54,3 +55,24 @@ Una vez rellenado, cree el destino.
 En la ventana que se encuentra tras crear el destino, verá que a la derecha aparece __Secreto del destino__, copielo, verá que empieza por whsec_.  
 Este secreto se corresponde con la variable de entorno STRIPE_WEBHOOK_SECRET.
  
+## Ngrok
+
+Herramienta utilizada para poder acceder a la página desde internet.
+
+### Prerrequisitos
+Tener instalado npm, en caso de que no sea así aquí está el sitio oficial: [docs.npmjs.com](https://docs.npmjs.com/downloading-and-installing-node-js-and-npm)  
+
+### Instalación ngrok
+
+```bash
+npm install -g ngrok
+```  
+> En caso de problema añada **sudo** delante.  
+
+### Usar ngrok
+
+Mientras la aplicación está en ejecución, ejecutar en otra terminal lo siguiente:
+```bash
+ngrok http 8000
+```
+Se le abrirá una terminal, para esta guía lo único que nos importa es la url a la derecha de Forwarding (la que NO es localhost). Con ella, si tenemos la aplicación ejecutando, se podrá acceder a la web de orchid cosmetics a través de Internet.
