@@ -81,7 +81,7 @@ Para comprobar que todo el entorno está funcionando podemos ejecutar la aplicac
 python manage.py runserver
 ```
 
-Si queremos probar la funcionalidad de stripe debemos utilizar ngrok como se explica en la [guía](https://github.com/PepeCoral/orchid-cosmetics/wiki/Configuracion-de-las-variables-de-entorno) y configurar el destino de stripe con la url que te genera.
+Si se quiere probar la funcionalidad de stripe se debe utilizar ngrok como se explica en la [guía](https://github.com/PepeCoral/orchid-cosmetics/wiki/Configuracion-de-las-variables-de-entorno) y configurar el destino de stripe con la url que te genera.
 
 
 Además, si quisieramos lanzar los tests usariamos
