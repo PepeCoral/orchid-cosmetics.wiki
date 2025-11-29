@@ -49,7 +49,7 @@ STRIPE_WEBHOOK_SECRET=
 
 Para ello crearemos un archivo .env en el que configuraremos todos las variables dentro de la carpeta src.
 
-La explicación de como obtener las distintas claves de APIs y servicios están disponibles en: TODO
+La explicación de como obtener las distintas claves de APIs y servicios están disponibles en [configuración de las variables de entorno](https://github.com/PepeCoral/orchid-cosmetics/wiki/Configuracion-de-las-variables-de-entorno)
 
 ### Configuración de la base de datos
 
@@ -86,7 +86,6 @@ Para popular la base de datos usaremos el siguiente script SQL
 
 ```sql
 INSERT INTO app_category (name) VALUES
-('General'),
 ('Pintalabios'),
 ('Pintauñas'),
 ('Eyeliner'),
@@ -99,6 +98,25 @@ INSERT INTO app_category (name) VALUES
 ('Maquillaje'),
 ('Masaje');
 
+```
+
+En caso de tener el PostgreSQL en un contenedor en local se puede usar este comando para introducir las categorias facilmente
+
+```bash
+docker exec -i orchid-postgres psql -U orchid_user -d orchid_db <<EOF
+INSERT INTO app_category (name) VALUES
+('Pintalabios'),
+('Pintauñas'),
+('Eyeliner'),
+('Perfume'),
+('Manicura'),
+('Peluqueria'),
+('Sombra de ojos'),
+('Facial'),
+('Depilacion'),
+('Maquillaje'),
+('Masaje');
+EOF
 ```
 
 ### Despliegue de la Aplicación
