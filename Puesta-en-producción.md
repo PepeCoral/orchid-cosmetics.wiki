@@ -58,14 +58,20 @@ Recomendamos usar un DBaaS, como por ejemplo [Neon](https://neon.com/).
 En caso de no querer usar un DBaaS es necesario iniciar un contendor de Docker en el que ejecutemos PostgreSQL
 
 ```bash
+docker network create orchid-network
+```
+
+```bash
 docker run -d \
   --name orchid-postgres \
+  --network orchid-network \
   -e POSTGRES_USER=orchid_user \
   -e POSTGRES_PASSWORD=orchid_pass \
   -e POSTGRES_DB=orchid_db \
-  -p 5432:5432 \
   -v orchid_pgdata:/var/lib/postgresql/data \
-  postgres:15
+  -p 5432:5432 \
+  postgres:16
+
 
 ```
 
@@ -73,7 +79,26 @@ Puedes configurar en el entorno la base de datos de está manera
 
 
 ```bash
-DATABASE_URL=postgresql://orchid_user:orchid_pass@localhost:5432/orchid_db
+DATABASE_URL=postgresql://orchid_user:orchid_pass@orchid-postgres:5432/orchid_db
+```
+
+Para popular la base de datos usaremos el siguiente script SQL
+
+```sql
+INSERT INTO app_category (name) VALUES
+('General'),
+('Pintalabios'),
+('Pintauñas'),
+('Eyeliner'),
+('Perfume'),
+('Manicura'),
+('Peluqueria'),
+('Sombra de ojos'),
+('Facial'),
+('Depilacion'),
+('Maquillaje'),
+('Masaje');
+
 ```
 
 ### Despliegue de la Aplicación
@@ -82,10 +107,33 @@ Para desplegar la aplicación usaremos Docker
 
 ```bash
 docker build -t orchid .
-docker run --env-file .env -p 8000:8000 orchid
+docker run --env-file .env -p 8000:8000 --name orchid_app orchid
+```
+
+En caso de estar usando la base de datos en local usando un contenedor de PostgreSQL, es necesario arrancar el contenedor usando este comando que añade una network
+
+```bash
+docker run --env-file .env --network orchid-network -p 8000:8000 orchid
 ```
 
 Ahora podremos acceder a [http://localhost:8000](http://localhost:8000) para poder usar nuestra aplicación
 
 
+### Configuración de un administrador
+
+Para crear un administrador será necesario conectarnos a la consola interna de nuestro contenedor para ello usaremos el siguiente comando
+
+```bash
+docker exec -it orchid_app /bin/bash
+```
+
+Una vez dentro podremos usar 
+
+```bash
+python manage.py createsuperuser
+```
+
+Para crear un nuevo super usuario.
+
+En caso de estar desplegando en render o algún PaaS y no tener acceso a la consola el primer usuario que se cree se convertirá automaticamente en un administrador
 
