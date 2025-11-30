@@ -73,6 +73,14 @@ STRIPE_WEBHOOK_SECRET=
 ```
 Para saber como obtenerlas revisa la [guía de configuración del entorno](https://github.com/PepeCoral/orchid-cosmetics/wiki/Configuracion-de-las-variables-de-entorno).
 
+Para poder probar la funcionalidad de stripe en local se debe utilizar ngrok como se explica en la [guía](https://github.com/PepeCoral/orchid-cosmetics/wiki/Configuracion-de-las-variables-de-entorno), configurar el destino de stripe con la url que te genere ngrok y añadirla en el **settings.py** en la variable CSRF_TRUSTED_ORIGINS.  
+```bash
+CSRF_TRUSTED_ORIGINS = [
+    "https://url-example.com"
+]
+```
+
+
 ### Verificación del entorno
 
 Para comprobar que todo el entorno está funcionando podemos ejecutar la aplicación usando
@@ -80,10 +88,6 @@ Para comprobar que todo el entorno está funcionando podemos ejecutar la aplicac
 ```bash
 python manage.py runserver
 ```
-
-Si se quiere probar la funcionalidad de stripe se debe utilizar ngrok como se explica en la [guía](https://github.com/PepeCoral/orchid-cosmetics/wiki/Configuracion-de-las-variables-de-entorno) y configurar el destino de stripe con la url que te genera.
-
-
 Además, si quisieramos lanzar los tests usariamos
 
 ```bash
