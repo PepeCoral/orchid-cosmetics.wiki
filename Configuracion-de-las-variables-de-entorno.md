@@ -46,7 +46,7 @@ Pulse en Añadir un destino y en la parte de Eventos selecciones todos los sigui
 * Charge: captured, expired, failed, pending, succeeded, updated.
 * Checkout: Todos los eventos
 * Payment Intent: canceled, created, payment_failed, processing, succeeded.  
-A continuación, pulse continuar y __Punto de conexión webhook__. En nombre de destino ponga cualquiera y en **Url de punto de conexión** ponga la url desde la que un usuario pueda acceder a la aplicación + /stripe/webhook/. Ejemplo: https://miweb.example/stripe/webhook/.  
+A continuación, pulse continuar y __Punto de conexión webhook__. En nombre de destino ponga cualquiera y en **Url de punto de conexión** ponga la url base de la aplicación + /stripe/webhook/. Ejemplo: https://miweb.example/stripe/webhook/.  
 > IMPORTANTE la "/" al final.  
 
 Una vez rellenado, cree el destino.  
