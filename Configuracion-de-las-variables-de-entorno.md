@@ -69,6 +69,19 @@ npm install -g ngrok
 ```  
 > En caso de problema añada **sudo** delante.  
 
+### Autenticación en ngrok
+**Paso 1**. Resgistrese en ngrok. Sitio oficial: [ngrok.com](https://ngrok.com/)  
+  
+**Paso 2**. Obtener Authtoken.  
+Acceda al siguiente [enlace](https://dashboard.ngrok.com/get-started/your-authtoken) y copie su token.  
+  
+**Paso 3**. Autenticarse.  
+Desde la terminar ejecute el siguiente comando.  
+```bash
+ngrok config add-authtoken TU_TOKEN
+```  
+> Remplace TU_TOKEN por el token copiado en el Paso 2.
+
 ### Usar ngrok
 
 Mientras la aplicación está en ejecución, ejecutar en otra terminal lo siguiente:
