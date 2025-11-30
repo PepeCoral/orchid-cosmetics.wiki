@@ -70,7 +70,7 @@ npm install -g ngrok
 > En caso de problema añada **sudo** delante.  
 
 ### Autenticación en ngrok
-**Paso 1**. Resgistrese en ngrok. Sitio oficial: [ngrok.com](https://ngrok.com/)  
+**Paso 1**. Registrarse en ngrok. Sitio oficial: [ngrok.com](https://ngrok.com/)  
   
 **Paso 2**. Obtener Authtoken.  
 Acceda al siguiente [enlace](https://dashboard.ngrok.com/get-started/your-authtoken) y copie su token.  
