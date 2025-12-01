@@ -131,7 +131,7 @@ docker run --env-file .env -p 8000:8000 --name orchid_app orchid
 En caso de estar usando la base de datos en local usando un contenedor de PostgreSQL, es necesario arrancar el contenedor usando este comando que añade una network
 
 ```bash
-docker run --env-file .env --network orchid-network -p 8000:8000 orchid
+docker run --env-file .env --network orchid-network -p 8000:8000 --name orchid_app orchid
 ```
 
 Ahora podremos acceder a [http://localhost:8000](http://localhost:8000) para poder usar nuestra aplicación
