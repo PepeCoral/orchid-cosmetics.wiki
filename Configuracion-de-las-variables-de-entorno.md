@@ -53,7 +53,8 @@ Una vez rellenado, cree el destino.
 
 **Paso 6**. Secreto del webhook.  
 En la ventana que se encuentra tras crear el destino, verá que a la derecha aparece __Secreto del destino__, copielo, verá que empieza por whsec_.  
-Este secreto se corresponde con la variable de entorno STRIPE_WEBHOOK_SECRET.
+Este secreto se corresponde con la variable de entorno STRIPE_WEBHOOK_SECRET.  
+> Para probar stripe con la aplicación lanzada en local(con docker o sin el) es necesario configurar el destino del webhook con la url que proporciona la herramienta ngrok.
  
 ## Ngrok
 
